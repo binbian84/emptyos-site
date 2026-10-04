@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editions — EmptyOS</title>
+  <meta name="description" content="One AI infrastructure, multiple uses — the same kernel packaged as platform tiers and distribution packages">
+  <meta property="og:title" content="Editions">
+  <meta property="og:description" content="One AI infrastructure, multiple uses — the same kernel packaged as platform tiers and distribution packages">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Editions">
+  <meta name="twitter:description" content="One AI infrastructure, multiple uses — the same kernel packaged as platform tiers and distribution packages">
+  <link rel="stylesheet" href="site.css">
+  <link rel="alternate" type="application/atom+xml" title="EmptyOS Feed" href="atom.xml">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container" style="max-width:900px">
+      <a href="index.html" class="site-name">EmptyOS</a>
+      <nav class="site-nav">
+                <a href="getting-started.html">Getting Started</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="apps.html">Apps</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="editions.html">Editions</a>
+        <a href="blog.html">Blog</a>
+        <a href="tags.html">Tags</a>
+        <button class="search-toggle" onclick="openSearch()" title="Search" aria-label="Search">&#128269;</button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      </nav>
+    </div>
+  </header>
+  <div class="search-overlay" id="search-overlay" onclick="if(event.target===this)closeSearch()">
+    <div class="search-box">
+      <input class="search-input" id="search-input" placeholder="Search posts..." oninput="doSearch(this.value)" autofocus>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <main class="container">
+    <div class="docs-layout">
+  <nav class="docs-sidebar">
+    <div class="sidebar-title">Documentation</div>
+    <ul>
+      <li><a href="getting-started.html">Getting Started</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="plugins.html">Plugins</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="publish.html">Publish</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="boards.html">Boards</a></li>
+      <li><a href="editions.html" class="active">Editions</a></li>
+
+    </ul>
+  </nav>
+  <article>
+    <h1 style="font-size:1.8rem;color:var(--text-heading);margin-bottom:20px;font-weight:700">Editions</h1>
+    <div class="article">
+      <h2 id="one-ai-infrastructure-multiple-uses">One AI infrastructure, multiple uses<a class="header-link" href="#one-ai-infrastructure-multiple-uses" title="Permanent link">&para;</a></h2>
+<p>Underneath every edition of EmptyOS is a single AI infrastructure — one kernel, the same 16 capabilities, one event bus. Nothing is forked. An <em>edition</em> is just a curated set of apps (and sometimes a brand) packaged for a specific audience. <strong>Once loaded, every app is equal</strong> — the runtime is identical no matter which edition you started from. Build it once; use it many ways.</p>
+<p>That gives two kinds of edition:</p>
+<ul>
+<li><strong>Platform tiers</strong> — the open foundation everyone shares. <em>Public.</em></li>
+<li><strong>Distribution packages</strong> — branded builds for a concrete audience or operating context. <em>Private by default.</em></li>
+</ul>
+<h2 id="the-open-platform-public">The open platform — public<a class="header-link" href="#the-open-platform-public" title="Permanent link">&para;</a></h2>
+<p>Two platform tiers ship in the open and are what you get from the public project:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EmptyOS Core</strong></td>
+<td>The kernel-level minimum — vault basics, task management, search, and a generic home. The smallest thing that is still EmptyOS.</td>
+</tr>
+<tr>
+<td><strong>EmptyOS Standard</strong></td>
+<td>The full community OS — productivity, AI, and creative apps on top of Core. The default install for end-user value.</td>
+</tr>
+</tbody>
+</table>
+<p>Both are open source. A fresh clone of the public repo gives you Core + Standard, with personal and engineering apps filtered out.</p>
+<h2 id="distribution-packages-private-by-default">Distribution packages — private by default<a class="header-link" href="#distribution-packages-private-by-default" title="Permanent link">&para;</a></h2>
+<p>On top of the platform, EmptyOS is packaged into <strong>distributions</strong> aimed at specific people and jobs:</p>
+<ul>
+<li>a <strong>personal daily office</strong> for one person's work and life;</li>
+<li>a <strong>team daily office</strong> for a group sharing the same workspace;</li>
+<li>a <strong>power-systems engineering</strong> build with the calculation and modelling apps;</li>
+<li>a <strong>language-learning</strong> build for English learners;</li>
+<li>a <strong>coding-agent</strong> build for people who drive AI coding tools.</li>
+</ul>
+<p>These reuse the exact same runtime — they differ only in which apps are bundled and how they're branded. They are <strong>private by default</strong>: a distribution stays internal unless and until it's deliberately reviewed and opened. Nothing private is published by accident; the public surface is always Core + Standard plus whatever has explicitly passed review.</p>
+<h2 id="why-split-it-this-way">Why split it this way<a class="header-link" href="#why-split-it-this-way" title="Permanent link">&para;</a></h2>
+<p>Keeping the platform open and the distributions private means the foundation can be shared and inspected by anyone, while curated, audience-specific bundles — and anything personal inside them — stay where they belong. Same code, same kernel, same guarantees about your data; only the packaging changes.</p>
+<blockquote>
+<p>Want the open platform? <a href="getting-started.html">Get started</a> with Core + Standard, or read the <a href="architecture.html">architecture</a>.</p>
+</blockquote>
+    </div>
+  </article>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span class="cross-site-links"><a href="https://binbian.net">Bin Bian&#x27;s Site</a> &middot; <a href="https://portfolio.binbian.net">Engineering Portfolio</a> &middot; <a href="https://plekto.dev">Plekto</a></span>
+      Powered by <a href="https://github.com/KevinBean/emptyos-site">EmptyOS</a> &middot; <a href="atom.xml">RSS</a>
+    </div>
+  </footer>
+  <script>
+  // Theme toggle
+  (function(){
+    try{var t=localStorage.getItem('site-theme');if(t==='alt-theme')document.body.classList.add('alt-theme');}catch(e){}
+  })();
+  function toggleTheme(){
+    document.body.classList.toggle('alt-theme');
+    try{localStorage.setItem('site-theme',document.body.classList.contains('alt-theme')?'alt-theme':'dark');}catch(e){}
+    var btn=document.querySelector('.theme-toggle');
+    btn.innerHTML=document.body.classList.contains('alt-theme')?'&#9788;':'&#9790;';
+  }
+  // Search
+  var _searchIndex=null;
+  function openSearch(){
+    document.getElementById('search-overlay').classList.add('open');
+    document.getElementById('search-input').focus();
+  }
+  function closeSearch(){
+    document.getElementById('search-overlay').classList.remove('open');
+  }
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch();}
+    if(e.key==='Escape')closeSearch();
+  });
+  function _countOcc(hay,term){
+    if(!hay||!term)return 0;
+    var n=0,i=hay.indexOf(term);
+    while(i>=0){n++;i=hay.indexOf(term,i+term.length);}
+    return n;
+  }
+  function doSearch(q){
+    if(!_searchIndex){
+      var searchUrl='search-index.json';
+      if(location.pathname.indexOf('/publish/api/')>=0)searchUrl='/publish/api/site-file?path=search-index.json';
+      fetch(searchUrl).then(function(r){return r.json();}).then(function(d){_searchIndex=d;doSearch(q);});
+      return;
+    }
+    var el=document.getElementById('search-results');
+    if(!q.trim()){el.innerHTML='';return;}
+    // Ranked search: multi-term (AND), field-weighted (title x5, tags x3, summary x2, body x1),
+    // full-phrase-in-title bonus; sort by score desc then date desc.
+    var lq=q.toLowerCase();
+    var terms=lq.split(/\s+/).filter(function(t){return t;});
+    var scored=[];
+    for(var i=0;i<_searchIndex.length;i++){
+      var p=_searchIndex[i];
+      var title=(p.title||'').toLowerCase();
+      var tags=(p.tags||[]).join(' ').toLowerCase();
+      var summary=(p.summary||'').toLowerCase();
+      var body=(p.body_preview||'').toLowerCase();
+      var score=0,allPresent=true;
+      for(var t=0;t<terms.length;t++){
+        var h=_countOcc(title,terms[t])*5+_countOcc(tags,terms[t])*3+_countOcc(summary,terms[t])*2+_countOcc(body,terms[t]);
+        if(h===0){allPresent=false;break;}
+        score+=h;
+      }
+      if(!allPresent)continue;
+      if(title.indexOf(lq)>=0)score+=10;
+      scored.push({p:p,s:score});
+    }
+    scored.sort(function(a,b){return b.s!==a.s?b.s-a.s:(b.p.date||'').localeCompare(a.p.date||'');});
+    var hits=scored.slice(0,8).map(function(x){return x.p;});
+    el.innerHTML=hits.map(function(p){
+      var href=p.type==='page'?(''+p.slug+'.html'):(''+'posts/'+p.slug+'.html');
+      return '<a class="search-result" href="'+href+'">'
+        +'<div class="search-result-title">'+p.title+'</div>'
+        +'<div class="search-result-summary">'+p.date+' &middot; '+(p.summary||'').substring(0,100)+'</div></a>';
+    }).join('')||'<div style="padding:12px;color:var(--text-muted);font-size:0.85rem">No results</div>';
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmptyOS — EmptyOS</title>
+  <meta name="description" content="One private AI infrastructure you own — shaped into a personal office, team workspace, engineering bench, or learning tool">
+  <meta property="og:title" content="EmptyOS">
+  <meta property="og:description" content="One private AI infrastructure you own — shaped into a personal office, team workspace, engineering bench, or learning tool">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EmptyOS">
+  <meta name="twitter:description" content="One private AI infrastructure you own — shaped into a personal office, team workspace, engineering bench, or learning tool">
+  <link rel="stylesheet" href="site.css">
+  <link rel="alternate" type="application/atom+xml" title="EmptyOS Feed" href="atom.xml">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container" style="max-width:900px">
+      <a href="index.html" class="site-name">EmptyOS</a>
+      <nav class="site-nav">
+                <a href="getting-started.html">Getting Started</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="apps.html">Apps</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="editions.html">Editions</a>
+        <a href="blog.html">Blog</a>
+        <a href="tags.html">Tags</a>
+        <button class="search-toggle" onclick="openSearch()" title="Search" aria-label="Search">&#128269;</button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      </nav>
+    </div>
+  </header>
+  <div class="search-overlay" id="search-overlay" onclick="if(event.target===this)closeSearch()">
+    <div class="search-box">
+      <input class="search-input" id="search-input" placeholder="Search posts..." oninput="doSearch(this.value)" autofocus>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <main class="container">
+    <div class="landing-hero">
+  <h1>EmptyOS</h1>
+  <div class="tagline"><strong>One AI infrastructure you own — shaped into whatever you need.</strong></div>
+  <div class="landing-cta"><a href="https://demo.binbian.net/?token=bLN9bRP-wMfBiaqsfI4OHuu3tGHtGsaeGsLk-8v71N8" class="cta-primary">Try the demo →</a>
+<a href="mailto:bianbin+contact@gmail.com?subject=EmptyOS%20enquiry" class="cta-secondary">Contact →</a>
+<a href="editions.html" class="cta-secondary">See the editions →</a>
+<a href="https://github.com/KevinBean/emptyos" class="cta-secondary">View on GitHub →</a>
+</div>
+  <div class="hero-note"><p>Local-first and private by default — not another chat assistant you rent. Describe the outcome you want; the same kernel plans it, builds it from your own notes, and hands it to you to judge. Bring it to your own workflow or your team: bundle that one infrastructure a different way and it becomes a personal office, a team workspace, an engineering bench, or a language tutor. Your notes never leave your computer — cloud models only ever see what you approve.</p>
+<p><img alt="The whole system in one live graph — every app, event, and connection" src="assets/eos-topology.png" /></p>
+<blockquote>
+<p>The demo link signs you in to a public sandbox with sample notes — feel free to break things, but don't put real data in it.</p>
+</blockquote>
+<!-- stats:start -->
+<!-- metrics: 75 Apps · 16 Capabilities · 28 Plugins -->
+
+<p><em>Generated 2026-10-05 from live system state.</em></p>
+<!-- stats:end --></div>
+</div>
+
+<div class="metric-strip"><div class="metric-tile"><div class="metric-value">75</div><div class="metric-label">Apps</div></div><div class="metric-tile"><div class="metric-value">16</div><div class="metric-label">Capabilities</div></div><div class="metric-tile"><div class="metric-value">28</div><div class="metric-label">Plugins</div></div></div>
+
+<section class="editions-band">
+  <div class="editions-core">
+    <div class="editions-core-eyebrow">One infrastructure</div>
+    <div class="editions-core-title">kernel &middot; 16 capabilities &middot; event bus</div>
+    <div class="editions-core-sub">Same kernel, the same 16 capabilities, one event bus underneath everything. Once loaded, every app is equal. Only the set of apps changes.</div>
+  </div>
+  <div class="editions-fan" aria-hidden="true"></div>
+  <div class="editions-group">
+    <div class="editions-group-label">Open foundation &middot; public</div>
+    <div class="editions-grid editions-grid-public">
+<div class="edition-tile edition-public"><div class="edition-icon">🧩</div><div class="edition-name">Core</div><div class="edition-oneliner">Kernel minimum — vault, tasks, search, home</div><span class="edition-badge">Public</span></div><div class="edition-tile edition-public"><div class="edition-icon">🧱</div><div class="edition-name">Standard</div><div class="edition-oneliner">Full community OS — productivity, AI, creative apps</div><span class="edition-badge">Public</span></div>
+    </div>
+  </div>  <div class="editions-group">
+    <div class="editions-group-label">Tailored distributions &middot; private</div>
+    <div class="editions-grid">
+<div class="edition-tile edition-private"><div class="edition-icon">🗂</div><div class="edition-name">Personal office</div><div class="edition-oneliner">One person&#x27;s work and life in one place</div><span class="edition-badge">Private</span></div><div class="edition-tile edition-private"><div class="edition-icon">👥</div><div class="edition-name">Team workspace</div><div class="edition-oneliner">A shared workspace for a group</div><span class="edition-badge">Private</span></div><div class="edition-tile edition-private"><div class="edition-icon">⚡</div><div class="edition-name">Engineering bench</div><div class="edition-oneliner">Power-systems calculation and modelling apps</div><span class="edition-badge">Private</span></div><div class="edition-tile edition-private"><div class="edition-icon">🗣</div><div class="edition-name">Language tutor</div><div class="edition-oneliner">Guided practice for language learners</div><span class="edition-badge">Private</span></div><div class="edition-tile edition-private"><div class="edition-icon">🤖</div><div class="edition-name">Coding-agent memory</div><div class="edition-oneliner">Long-term memory for an AI coding tool</div><span class="edition-badge">Private</span></div>
+    </div>
+  </div>
+  <div class="editions-foot"><a href="editions.html">See how the editions split &rarr;</a></div>
+</section>
+
+<div class="gallery-section"><div class="section-heading">Screenshots</div><div class="gallery-grid"><figure class="gallery-tile"><a href="assets/eos-aura.png" target="_blank" rel="noopener"><img src="assets/eos-aura.png" alt="Voice assistant — talk to it, type to it, hands-free or tap-to-talk" loading="lazy"></a><figcaption>Voice assistant — talk to it, type to it, hands-free or tap-to-talk</figcaption></figure><figure class="gallery-tile"><a href="assets/eos-focus.png" target="_blank" rel="noopener"><img src="assets/eos-focus.png" alt="Focus timer — 25-minute sessions with a distraction-free fullscreen mode" loading="lazy"></a><figcaption>Focus timer — 25-minute sessions with a distraction-free fullscreen mode</figcaption></figure><figure class="gallery-tile"><a href="assets/eos-journal.png" target="_blank" rel="noopener"><img src="assets/eos-journal.png" alt="Journal — daily mood, free-write, and a year-at-a-glance heatmap" loading="lazy"></a><figcaption>Journal — daily mood, free-write, and a year-at-a-glance heatmap</figcaption></figure><figure class="gallery-tile"><a href="assets/eos-model-bench.png" target="_blank" rel="noopener"><img src="assets/eos-model-bench.png" alt="Model Bench — benchmark every AI provider on real tasks side-by-side" loading="lazy"></a><figcaption>Model Bench — benchmark every AI provider on real tasks side-by-side</figcaption></figure></div></div>
+
+<div class="feature-grid">
+<div class="feature-card">
+  <div class="feature-icon">🎯</div>
+  <h3>Start from the outcome</h3>
+  <div class="fc-body"><p>Type what should exist — "a report on my cable notes", "a slide deck introducing the project" — and EmptyOS proposes a plan, gathers from your vault, and produces the artifact: a document, a research doc, a deck, a web page. You review the plan before anything runs, and you judge the result. Apps are how it gets done, not where you have to start.</p></div>
+</div><div class="feature-card">
+  <div class="feature-icon">🧠</div>
+  <h3>Ask AI anywhere</h3>
+  <div class="fc-body"><p>Every app can write, search, and answer for you. Use a free local model when you want privacy, a cloud model when you want power — the system picks the right one and tells you what it used.</p></div>
+</div><div class="feature-card">
+  <div class="feature-icon">📂</div>
+  <h3>Your notes stay yours</h3>
+  <div class="fc-body"><p>Everything lives in plain text files on your computer. Open them in any editor. Back them up however you like. Walk away from EmptyOS and you still have all your writing.</p></div>
+</div><div class="feature-card">
+  <div class="feature-icon">🌱</div>
+  <h3>It grows with you</h3>
+  <div class="fc-body"><p>The system watches itself: noticing what you use, suggesting where to clean up, adding small features as you ask for them. You shape it; it doesn't shape you.</p></div>
+</div><div class="feature-card">
+  <div class="feature-icon">📡</div>
+  <h3>Works offline, talks to anything</h3>
+  <div class="fc-body"><p>Runs on your laptop without an internet connection. Plug in extras when you want them — voice, image generation, phone notifications, a code assistant — each one optional.</p></div>
+</div><div class="feature-card">
+  <div class="feature-icon">🖥</div>
+  <h3>Every feature has a screen</h3>
+  <div class="fc-body"><p>You can do anything from a browser tab. Keyboard shortcuts, themes, live updates. No command line needed unless you want one.</p></div>
+</div>
+</div>
+
+<section class="contact-band">
+  <div class="contact-heading">Want it running for you or your team? Explore the live demo, or get in touch.</div>
+  <div class="landing-cta"><a href="https://demo.binbian.net/?token=bLN9bRP-wMfBiaqsfI4OHuu3tGHtGsaeGsLk-8v71N8" class="cta-primary">Try the demo →</a><a href="mailto:bianbin+contact@gmail.com?subject=EmptyOS%20enquiry" class="cta-secondary">Contact →</a></div>
+</section>
+
+<div class="blog-preview">
+  <div class="section-heading">Latest Updates</div>
+  <div class="post-grid">
+<a href="posts/2026-04-27-the-audit-tools-clean-themselves-up.html" class="post-card" style="text-decoration:none;display:block">
+  
+  <div class="card-title">The audit tools clean themselves up</div>
+  <div class="card-meta">2026-04-27 &middot; 5 min</div>
+  <div class="card-summary">We finally pointed our own tooling at our own design drift, ran the demo through a real visitor's eyes, and shipped fourteen public releases in a single sitting.</div>
+  <div class="card-tags"><span class="tag">devlog</span> <span class="tag">emptyos</span> <span class="tag">design-language</span> <span class="tag">release</span></div>
+</a>
+<a href="posts/2026-04-26-boards-discovers-what-it-really-is.html" class="post-card" style="text-decoration:none;display:block">
+  
+  <div class="card-title">Boards discovers what it really is</div>
+  <div class="card-meta">2026-04-26 &middot; 4 min</div>
+  <div class="card-summary">We started building a Visual Work OS. We ended up building a database substrate every other app gets to use for free.</div>
+  <div class="card-tags"><span class="tag">devlog</span> <span class="tag">emptyos</span> <span class="tag">architecture</span> <span class="tag">boards</span></div>
+</a>
+<a href="posts/2026-04-26-splitting-the-big-apps.html" class="post-card" style="text-decoration:none;display:block">
+  
+  <div class="card-title">Splitting the big apps before they get bigger</div>
+  <div class="card-meta">2026-04-26 &middot; 4 min</div>
+  <div class="card-summary">Two apps had grown past the point of fitting comfortably in one file. We split them into orchestrator plus pure modules, kept the public API identical, and watched the test suite stay green.</div>
+  <div class="card-tags"><span class="tag">devlog</span> <span class="tag">emptyos</span> <span class="tag">refactor</span> <span class="tag">sdk</span></div>
+</a>
+  </div>
+  <div class="blog-viewall"><a href="blog.html">View all writing &rarr;</a></div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span class="cross-site-links"><a href="https://binbian.net">Bin Bian&#x27;s Site</a> &middot; <a href="https://portfolio.binbian.net">Engineering Portfolio</a> &middot; <a href="https://plekto.dev">Plekto</a></span>
+      Powered by <a href="https://github.com/KevinBean/emptyos-site">EmptyOS</a> &middot; <a href="atom.xml">RSS</a>
+    </div>
+  </footer>
+  <script>
+  // Theme toggle
+  (function(){
+    try{var t=localStorage.getItem('site-theme');if(t==='alt-theme')document.body.classList.add('alt-theme');}catch(e){}
+  })();
+  function toggleTheme(){
+    document.body.classList.toggle('alt-theme');
+    try{localStorage.setItem('site-theme',document.body.classList.contains('alt-theme')?'alt-theme':'dark');}catch(e){}
+    var btn=document.querySelector('.theme-toggle');
+    btn.innerHTML=document.body.classList.contains('alt-theme')?'&#9788;':'&#9790;';
+  }
+  // Search
+  var _searchIndex=null;
+  function openSearch(){
+    document.getElementById('search-overlay').classList.add('open');
+    document.getElementById('search-input').focus();
+  }
+  function closeSearch(){
+    document.getElementById('search-overlay').classList.remove('open');
+  }
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch();}
+    if(e.key==='Escape')closeSearch();
+  });
+  function _countOcc(hay,term){
+    if(!hay||!term)return 0;
+    var n=0,i=hay.indexOf(term);
+    while(i>=0){n++;i=hay.indexOf(term,i+term.length);}
+    return n;
+  }
+  function doSearch(q){
+    if(!_searchIndex){
+      var searchUrl='search-index.json';
+      if(location.pathname.indexOf('/publish/api/')>=0)searchUrl='/publish/api/site-file?path=search-index.json';
+      fetch(searchUrl).then(function(r){return r.json();}).then(function(d){_searchIndex=d;doSearch(q);});
+      return;
+    }
+    var el=document.getElementById('search-results');
+    if(!q.trim()){el.innerHTML='';return;}
+    // Ranked search: multi-term (AND), field-weighted (title x5, tags x3, summary x2, body x1),
+    // full-phrase-in-title bonus; sort by score desc then date desc.
+    var lq=q.toLowerCase();
+    var terms=lq.split(/\s+/).filter(function(t){return t;});
+    var scored=[];
+    for(var i=0;i<_searchIndex.length;i++){
+      var p=_searchIndex[i];
+      var title=(p.title||'').toLowerCase();
+      var tags=(p.tags||[]).join(' ').toLowerCase();
+      var summary=(p.summary||'').toLowerCase();
+      var body=(p.body_preview||'').toLowerCase();
+      var score=0,allPresent=true;
+      for(var t=0;t<terms.length;t++){
+        var h=_countOcc(title,terms[t])*5+_countOcc(tags,terms[t])*3+_countOcc(summary,terms[t])*2+_countOcc(body,terms[t]);
+        if(h===0){allPresent=false;break;}
+        score+=h;
+      }
+      if(!allPresent)continue;
+      if(title.indexOf(lq)>=0)score+=10;
+      scored.push({p:p,s:score});
+    }
+    scored.sort(function(a,b){return b.s!==a.s?b.s-a.s:(b.p.date||'').localeCompare(a.p.date||'');});
+    var hits=scored.slice(0,8).map(function(x){return x.p;});
+    el.innerHTML=hits.map(function(p){
+      var href=p.type==='page'?(''+p.slug+'.html'):(''+'posts/'+p.slug+'.html');
+      return '<a class="search-result" href="'+href+'">'
+        +'<div class="search-result-title">'+p.title+'</div>'
+        +'<div class="search-result-summary">'+p.date+' &middot; '+(p.summary||'').substring(0,100)+'</div></a>';
+    }).join('')||'<div style="padding:12px;color:var(--text-muted);font-size:0.85rem">No results</div>';
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boards — EmptyOS</title>
+  <meta name="description" content="See your life from any angle — kanban, table, gallery, calendar, timeline">
+  <meta property="og:title" content="Boards">
+  <meta property="og:description" content="See your life from any angle — kanban, table, gallery, calendar, timeline">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boards">
+  <meta name="twitter:description" content="See your life from any angle — kanban, table, gallery, calendar, timeline">
+  <link rel="stylesheet" href="site.css">
+  <link rel="alternate" type="application/atom+xml" title="EmptyOS Feed" href="atom.xml">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container" style="max-width:900px">
+      <a href="index.html" class="site-name">EmptyOS</a>
+      <nav class="site-nav">
+                <a href="getting-started.html">Getting Started</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="apps.html">Apps</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="editions.html">Editions</a>
+        <a href="blog.html">Blog</a>
+        <a href="tags.html">Tags</a>
+        <button class="search-toggle" onclick="openSearch()" title="Search" aria-label="Search">&#128269;</button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      </nav>
+    </div>
+  </header>
+  <div class="search-overlay" id="search-overlay" onclick="if(event.target===this)closeSearch()">
+    <div class="search-box">
+      <input class="search-input" id="search-input" placeholder="Search posts..." oninput="doSearch(this.value)" autofocus>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <main class="container">
+    <div class="docs-layout">
+  <nav class="docs-sidebar">
+    <div class="sidebar-title">Documentation</div>
+    <ul>
+      <li><a href="getting-started.html">Getting Started</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="plugins.html">Plugins</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="publish.html">Publish</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="boards.html" class="active">Boards</a></li>
+      <li><a href="editions.html">Editions</a></li>
+
+    </ul>
+  </nav>
+  <article>
+    <h1 style="font-size:1.8rem;color:var(--text-heading);margin-bottom:20px;font-weight:700">Boards</h1>
+    <div class="article">
+      <h1 id="see-your-life-from-any-angle">See your life from any angle.<a class="header-link" href="#see-your-life-from-any-angle" title="Permanent link">&para;</a></h1>
+<p>The same notes, rendered five different ways. Job applications as a kanban. Books as a cover grid. Reminders on a calendar. Projects as a timeline. Pick the shape that fits the question you're asking right now.</p>
+<p><img alt="Job Applications board in kanban view — application notes grouped by status column. Card text blurred for privacy; the status structure (Applied / Screening / Offer / Background Check) is what the view layer demonstrates" src="assets/showcase-boards-kanban.png" />
+<em>A job-applications board grouped by status — each card is a markdown note in the vault</em></p>
+<h2 id="a-view-layer-not-a-database">A view layer, not a database<a class="header-link" href="#a-view-layer-not-a-database" title="Permanent link">&para;</a></h2>
+<p>The <strong>boards</strong> app doesn't own your data — it just renders it. Your job applications are still markdown files. Your reading list is still markdown files. Boards reads the frontmatter, groups by whatever field you choose, and lets you drag a card across columns or edit a cell inline. The writes flow back to the source notes.</p>
+<p>That means: switch publishers, switch editors, walk away from boards entirely — your notes are unchanged.</p>
+<h2 id="sixteen-prebuilt-boards-twelve-apps-behind-them">Sixteen prebuilt boards, twelve apps behind them<a class="header-link" href="#sixteen-prebuilt-boards-twelve-apps-behind-them" title="Permanent link">&para;</a></h2>
+<p>Out of the box: jobs, books and media, recipes, reminders, projects, tasks, people, places, expenses, presentations, cable schedules, asset registers, team deliverables, an inspection queue. Each one is a thin preset over an app that already owns the data.</p>
+<h2 id="five-view-shapes">Five view shapes<a class="header-link" href="#five-view-shapes" title="Permanent link">&para;</a></h2>
+<p><img alt="Media Library board in gallery view — the same notes that appear as kanban cards laid out as a cover grid. Card text blurred for privacy; the grid structure is what the view layer demonstrates" src="assets/showcase-boards-gallery.png" />
+<em>Same notes, gallery layout — cover-grid for books and media</em></p>
+<p><img alt="Reminders board in calendar view — the same notes that appeared as kanban columns now plot on a monthly grid by due date; click any event to open the source note" src="assets/showcase-boards-calendar.png" />
+<em>Same notes, calendar layout — events plotted by due date</em></p>
+<p>Switch with one click. The default view is a sensible pick (kanban for status-shaped data, gallery for visual-shaped, table when you need to scan a lot), but every view is one tab away.</p>
+<h2 id="what-you-keep">What you keep<a class="header-link" href="#what-you-keep" title="Permanent link">&para;</a></h2>
+<p>Boards is the lens. Your markdown is the truth. Add a board with a few config lines; the columns are whatever frontmatter fields your notes already carry.</p>
+<hr />
+<p><a href="https://demo.binbian.net/?token=bLN9bRP-wMfBiaqsfI4OHuu3tGHtGsaeGsLk-8v71N8">Try the live demo →</a> &nbsp; · &nbsp; <a href="getting-started.html">Get Started</a></p>
+    </div>
+  </article>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span class="cross-site-links"><a href="https://binbian.net">Bin Bian&#x27;s Site</a> &middot; <a href="https://portfolio.binbian.net">Engineering Portfolio</a> &middot; <a href="https://plekto.dev">Plekto</a></span>
+      Powered by <a href="https://github.com/KevinBean/emptyos-site">EmptyOS</a> &middot; <a href="atom.xml">RSS</a>
+    </div>
+  </footer>
+  <script>
+  // Theme toggle
+  (function(){
+    try{var t=localStorage.getItem('site-theme');if(t==='alt-theme')document.body.classList.add('alt-theme');}catch(e){}
+  })();
+  function toggleTheme(){
+    document.body.classList.toggle('alt-theme');
+    try{localStorage.setItem('site-theme',document.body.classList.contains('alt-theme')?'alt-theme':'dark');}catch(e){}
+    var btn=document.querySelector('.theme-toggle');
+    btn.innerHTML=document.body.classList.contains('alt-theme')?'&#9788;':'&#9790;';
+  }
+  // Search
+  var _searchIndex=null;
+  function openSearch(){
+    document.getElementById('search-overlay').classList.add('open');
+    document.getElementById('search-input').focus();
+  }
+  function closeSearch(){
+    document.getElementById('search-overlay').classList.remove('open');
+  }
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch();}
+    if(e.key==='Escape')closeSearch();
+  });
+  function _countOcc(hay,term){
+    if(!hay||!term)return 0;
+    var n=0,i=hay.indexOf(term);
+    while(i>=0){n++;i=hay.indexOf(term,i+term.length);}
+    return n;
+  }
+  function doSearch(q){
+    if(!_searchIndex){
+      var searchUrl='search-index.json';
+      if(location.pathname.indexOf('/publish/api/')>=0)searchUrl='/publish/api/site-file?path=search-index.json';
+      fetch(searchUrl).then(function(r){return r.json();}).then(function(d){_searchIndex=d;doSearch(q);});
+      return;
+    }
+    var el=document.getElementById('search-results');
+    if(!q.trim()){el.innerHTML='';return;}
+    // Ranked search: multi-term (AND), field-weighted (title x5, tags x3, summary x2, body x1),
+    // full-phrase-in-title bonus; sort by score desc then date desc.
+    var lq=q.toLowerCase();
+    var terms=lq.split(/\s+/).filter(function(t){return t;});
+    var scored=[];
+    for(var i=0;i<_searchIndex.length;i++){
+      var p=_searchIndex[i];
+      var title=(p.title||'').toLowerCase();
+      var tags=(p.tags||[]).join(' ').toLowerCase();
+      var summary=(p.summary||'').toLowerCase();
+      var body=(p.body_preview||'').toLowerCase();
+      var score=0,allPresent=true;
+      for(var t=0;t<terms.length;t++){
+        var h=_countOcc(title,terms[t])*5+_countOcc(tags,terms[t])*3+_countOcc(summary,terms[t])*2+_countOcc(body,terms[t]);
+        if(h===0){allPresent=false;break;}
+        score+=h;
+      }
+      if(!allPresent)continue;
+      if(title.indexOf(lq)>=0)score+=10;
+      scored.push({p:p,s:score});
+    }
+    scored.sort(function(a,b){return b.s!==a.s?b.s-a.s:(b.p.date||'').localeCompare(a.p.date||'');});
+    var hits=scored.slice(0,8).map(function(x){return x.p;});
+    el.innerHTML=hits.map(function(p){
+      var href=p.type==='page'?(''+p.slug+'.html'):(''+'posts/'+p.slug+'.html');
+      return '<a class="search-result" href="'+href+'">'
+        +'<div class="search-result-title">'+p.title+'</div>'
+        +'<div class="search-result-summary">'+p.date+' &middot; '+(p.summary||'').substring(0,100)+'</div></a>';
+    }).join('')||'<div style="padding:12px;color:var(--text-muted);font-size:0.85rem">No results</div>';
+  }
+  </script>
+</body>
+</html>
