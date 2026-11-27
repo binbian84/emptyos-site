@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What a UI audit finds in the shared layer — EmptyOS</title>
+  <meta name="description" content="v0.9.2 started as a sweep of small UI findings across every app, theme and screen size, and the findings that mattered most were in the shared components every ">
+  <meta property="og:title" content="What a UI audit finds in the shared layer">
+  <meta property="og:description" content="v0.9.2 started as a sweep of small UI findings across every app, theme and screen size, and the findings that mattered most were in the shared components every ">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What a UI audit finds in the shared layer">
+  <meta name="twitter:description" content="v0.9.2 started as a sweep of small UI findings across every app, theme and screen size, and the findings that mattered most were in the shared components every ">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="alternate" type="application/atom+xml" title="EmptyOS Feed" href="../atom.xml">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container" style="max-width:900px">
+      <a href="../index.html" class="site-name">EmptyOS</a>
+      <nav class="site-nav">
+                <a href="../getting-started.html">Getting Started</a>
+        <a href="../architecture.html">Architecture</a>
+        <a href="../apps.html">Apps</a>
+        <a href="../capabilities.html">Capabilities</a>
+        <a href="../editions.html">Editions</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../tags.html">Tags</a>
+        <button class="search-toggle" onclick="openSearch()" title="Search" aria-label="Search">&#128269;</button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">&#9790;</button>
+      </nav>
+    </div>
+  </header>
+  <div class="search-overlay" id="search-overlay" onclick="if(event.target===this)closeSearch()">
+    <div class="search-box">
+      <input class="search-input" id="search-input" placeholder="Search posts..." oninput="doSearch(this.value)" autofocus>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <main class="container">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a UI audit finds in the shared layer", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "description": "v0.9.2 started as a sweep of small UI findings across every app, theme and screen size, and the findings that mattered most were in the shared components every app inherits.", "url": "https://eos.binbian.net/posts/2026-11-28-what-a-ui-audit-finds-in-the-shared-layer.html", "mainEntityOfPage": "https://eos.binbian.net/posts/2026-11-28-what-a-ui-audit-finds-in-the-shared-layer.html", "author": {"@type": "Person", "name": "Bin Bian (Kevin)"}}</script>
+<article>
+  
+  
+  <div class="post-layout">
+    <div>
+      <div style="margin-bottom:24px">
+        <h1 style="font-size:1.8rem;color:var(--text-heading);margin-bottom:8px">What a UI audit finds in the shared layer</h1>
+        <div class="post-meta">2026-11-28 &middot; 4 min read <a href="../tags/devlog.html" class="tag">devlog</a> <a href="../tags/emptyos.html" class="tag">emptyos</a> <a href="../tags/frontend.html" class="tag">frontend</a> <a href="../tags/release.html" class="tag">release</a></div>
+      </div>
+      <div class="article">
+        <!-- drafted from the v0.9.2 release commits (2026-11-28); no session-log section was promoted verbatim. -->
+
+<p>EmptyOS has dozens of apps, eleven themes and at least three screen widths that matter: desktop, tablet and a 375px phone. No one walks all of that by hand. So for this release we did a systematic pass instead: render every app in every theme, at every width, look at what a person would actually see, and sort what came back into high, medium and low findings.</p>
+<p>Most of the low findings were what you would expect. A label that wrapped onto two lines. A grid one column too wide for a phone. A streak count dressed up with a flame emoji that the design language explicitly rules out. Those got fixed one by one, and they are not very interesting on their own.</p>
+<p>The interesting ones were in the layer every app shares. The month grid that several apps use for calendars drew its days as coloured dots and nothing else, so a day's status was carried by colour alone unless the calling app happened to supply its own cell renderer. Presentation mode, which blurs personal text on the home screen so you can share your screen, set the text colour to transparent and then drew a blur shadow in "the current colour", which was now transparent too. The blurred lanes did not look blurred; they looked empty. And the script that translates the interface into Chinese or Japanese was being loaded twice on every page, by two different paths, each of which assumed the other one would stop it. Every string was sent for translation twice. None of these showed up in any one app's tests, because each app's own code was fine.</p>
+<p>That is the main thing this release taught us again: a defect in a shared component is invisible from inside any single app, and it is multiplied by every app that uses it. The fix is also shared. The month grid now writes a status word beside its dots. The redaction blur has a colour of its own. The translation script checks for itself before it runs. When translation fails outright, the page now says so in a small notice, instead of quietly showing English and leaving you to guess whether the translator is broken or just slow.</p>
+<p>The sign-in page was its own small case of the same thing. It was the one page in the system that had never adopted the theme tokens: a hand-picked dark palette with a green button, unrelated to anything else on screen. It now reads the same tokens as every other page, picks up whichever theme you last used, and tells the browser when that theme is dark so scrollbars and date pickers follow.</p>
+<p>A few changes in this release are not visual at all. The knowledge base could freeze the whole daemon for a fraction of a second whenever it opened a large reference standard, because it read and parsed a multi-megabyte full text directly on the event loop that every other request shares. Those reads now run in a worker thread, and the tests check which thread the read happened on rather than whether the result came back, since the result is identical either way. A diagnostic log that recorded every empty vault query had grown past 40 MB without ever being trimmed; it now trims itself while keeping its all-time counts. And the routes of a release-management app that read and rewrite files in the host repository are now marked operator-only, so a hosted or demo deployment refuses them.</p>
+<p>That last change came with a reminder worth writing down. The first version of its test copied the server's posture check into the test instead of running the server's own route mounting. It passed, and it would have kept passing if the server had stopped checking the flag at all. A hostile review caught it, the test now goes through the real mounting code, and we watched it fail when the server's check was switched off. A test that has never been red has not shown it pins anything.</p>
+<p>What is still open: hosted CI was not available on release day, so v0.9.2 shipped on local gates alone: personal-data and branding scans of the exact public snapshot, a click-target audit of every app, and a boot smoke that starts the snapshot as a throwaway daemon. That is a real safety net, but it is not the full suite, and the next release should not lean on it twice in a row.</p>
+      </div>
+      <div class="author-card">
+  
+  <div class="author-info">
+    <div class="author-name">Bin Bian (Kevin)</div>
+    <div class="author-bio"></div>
+    <div class="author-links"></div>
+  </div>
+</div>
+      
+      <div style="margin-top:48px;padding-top:20px;border-top:1px solid var(--border)">
+  <h3 style="font-size:1rem;color:var(--text-heading);margin-bottom:12px">Related Posts</h3>
+  <ul class="post-list" style="margin:0">
+<li class="post-item" style="padding:10px 0">
+  <a href="../posts/2026-04-27-the-audit-tools-clean-themselves-up.html" class="post-title" style="font-size:0.95rem">The audit tools clean themselves up</a>
+  <div class="post-meta">2026-04-27</div>
+</li>
+<li class="post-item" style="padding:10px 0">
+  <a href="../posts/2026-04-18-ready-to-be-run-by-anyone.html" class="post-title" style="font-size:0.95rem">Ready to be run by anyone</a>
+  <div class="post-meta">2026-04-18</div>
+</li>
+<li class="post-item" style="padding:10px 0">
+  <a href="../posts/2026-04-12-making-it-ready-for-other-people.html" class="post-title" style="font-size:0.95rem">Making it ready for other people</a>
+  <div class="post-meta">2026-04-12</div>
+</li>
+  </ul>
+</div>
+      <div style="margin-top:32px;padding-top:16px;border-top:1px solid var(--border)">
+        <a href="../index.html">&larr; Back to posts</a>
+      </div>
+    </div>
+    
+  </div>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span class="cross-site-links"><a href="https://binbian.net">Bin Bian&#x27;s Site</a> &middot; <a href="https://portfolio.binbian.net">Engineering Portfolio</a> &middot; <a href="https://plekto.dev">Plekto</a></span>
+      Powered by <a href="https://github.com/binbian84/emptyos-site">EmptyOS</a> &middot; <a href="../atom.xml">RSS</a>
+    </div>
+  </footer>
+  <script>
+  // Theme toggle
+  (function(){
+    try{var t=localStorage.getItem('site-theme');if(t==='alt-theme')document.body.classList.add('alt-theme');}catch(e){}
+  })();
+  function toggleTheme(){
+    document.body.classList.toggle('alt-theme');
+    try{localStorage.setItem('site-theme',document.body.classList.contains('alt-theme')?'alt-theme':'dark');}catch(e){}
+    var btn=document.querySelector('.theme-toggle');
+    btn.innerHTML=document.body.classList.contains('alt-theme')?'&#9788;':'&#9790;';
+  }
+  // Search
+  var _searchIndex=null;
+  function openSearch(){
+    document.getElementById('search-overlay').classList.add('open');
+    document.getElementById('search-input').focus();
+  }
+  function closeSearch(){
+    document.getElementById('search-overlay').classList.remove('open');
+  }
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch();}
+    if(e.key==='Escape')closeSearch();
+  });
+  function _countOcc(hay,term){
+    if(!hay||!term)return 0;
+    var n=0,i=hay.indexOf(term);
+    while(i>=0){n++;i=hay.indexOf(term,i+term.length);}
+    return n;
+  }
+  function doSearch(q){
+    if(!_searchIndex){
+      var searchUrl='../search-index.json';
+      if(location.pathname.indexOf('/publish/api/')>=0)searchUrl='/publish/api/site-file?path=search-index.json';
+      fetch(searchUrl).then(function(r){return r.json();}).then(function(d){_searchIndex=d;doSearch(q);});
+      return;
+    }
+    var el=document.getElementById('search-results');
+    if(!q.trim()){el.innerHTML='';return;}
+    // Ranked search: multi-term (AND), field-weighted (title x5, tags x3, summary x2, body x1),
+    // full-phrase-in-title bonus; sort by score desc then date desc.
+    var lq=q.toLowerCase();
+    var terms=lq.split(/\s+/).filter(function(t){return t;});
+    var scored=[];
+    for(var i=0;i<_searchIndex.length;i++){
+      var p=_searchIndex[i];
+      var title=(p.title||'').toLowerCase();
+      var tags=(p.tags||[]).join(' ').toLowerCase();
+      var summary=(p.summary||'').toLowerCase();
+      var body=(p.body_preview||'').toLowerCase();
+      var score=0,allPresent=true;
+      for(var t=0;t<terms.length;t++){
+        var h=_countOcc(title,terms[t])*5+_countOcc(tags,terms[t])*3+_countOcc(summary,terms[t])*2+_countOcc(body,terms[t]);
+        if(h===0){allPresent=false;break;}
+        score+=h;
+      }
+      if(!allPresent)continue;
+      if(title.indexOf(lq)>=0)score+=10;
+      scored.push({p:p,s:score});
+    }
+    scored.sort(function(a,b){return b.s!==a.s?b.s-a.s:(b.p.date||'').localeCompare(a.p.date||'');});
+    var hits=scored.slice(0,8).map(function(x){return x.p;});
+    el.innerHTML=hits.map(function(p){
+      var href=p.type==='page'?('../'+p.slug+'.html'):('../'+'posts/'+p.slug+'.html');
+      return '<a class="search-result" href="'+href+'">'
+        +'<div class="search-result-title">'+p.title+'</div>'
+        +'<div class="search-result-summary">'+p.date+' &middot; '+(p.summary||'').substring(0,100)+'</div></a>';
+    }).join('')||'<div style="padding:12px;color:var(--text-muted);font-size:0.85rem">No results</div>';
+  }
+  </script>
+</body>
+</html>

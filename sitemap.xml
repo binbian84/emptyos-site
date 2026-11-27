@@ -86,6 +86,7 @@
   <url><loc>https://eos.binbian.net/app-worklog.html</loc></url>
   <url><loc>https://eos.binbian.net/app-workspaces.html</loc></url>
   <url><loc>https://eos.binbian.net/app-writing-editor.html</loc></url>
+  <url><loc>https://eos.binbian.net/posts/2026-11-28-what-a-ui-audit-finds-in-the-shared-layer.html</loc></url>
   <url><loc>https://eos.binbian.net/posts/2026-04-27-the-audit-tools-clean-themselves-up.html</loc></url>
   <url><loc>https://eos.binbian.net/posts/2026-04-26-boards-discovers-what-it-really-is.html</loc></url>
   <url><loc>https://eos.binbian.net/posts/2026-04-26-splitting-the-big-apps.html</loc></url>
@@ -108,8 +109,9 @@
   <url><loc>https://eos.binbian.net/tags.html</loc></url>
   <url><loc>https://eos.binbian.net/tags/devlog.html</loc></url>
   <url><loc>https://eos.binbian.net/tags/emptyos.html</loc></url>
-  <url><loc>https://eos.binbian.net/tags/design-language.html</loc></url>
+  <url><loc>https://eos.binbian.net/tags/frontend.html</loc></url>
   <url><loc>https://eos.binbian.net/tags/release.html</loc></url>
+  <url><loc>https://eos.binbian.net/tags/design-language.html</loc></url>
   <url><loc>https://eos.binbian.net/tags/architecture.html</loc></url>
   <url><loc>https://eos.binbian.net/tags/boards.html</loc></url>
   <url><loc>https://eos.binbian.net/tags/refactor.html</loc></url>
