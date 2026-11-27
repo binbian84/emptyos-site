@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 :root {
-  --bg: #f8f8f4; --bg-card: #fff; --bg-input: #fff;
-  --text: #2a2a30; --text-heading: #141418;
-  --text-secondary: #606068; --text-muted: #83838a;
-  --border: #e4e4e0; --border-strong: #d0d0cc;
-  --accent: #5b5fd0; --accent-bg: rgba(91,95,208,0.06);
-  --success: #0c8452; --warning: #b05e00; --danger: #dc2626;
+  --bg: #ede9e3; --bg-card: #f8f6f2; --bg-input: #f8f6f2;
+  --text: #2e2e36; --text-heading: #1a1a20;
+  --text-secondary: #5c5c68; --text-muted: #7a7a85;
+  --border: #d6d2ca; --border-strong: #c4c0b6;
+  --accent: #6353da; --accent-bg: rgba(99,83,218,0.08);
+  --success: #178054; --warning: #8f6a06; --danger: #d44040;
   --radius: 8px; --radius-lg: 14px;
   --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
